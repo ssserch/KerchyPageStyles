@@ -2,7 +2,7 @@
 /* ==========================================================
    KERCHY · paneles animados de la descripción
    /encrypt · /nightmode · /bridge · /ai · /play · /tree
-   Se carga con un <link> desde la descripción (súbelo a Neocities).
+   Se carga con un <link> desde la descripción (lo sube publicar.py a GitHub/jsDelivr).
    El bloque entre las marcas GENERADO lo escribe generar_paneles.py:
    no lo edites a mano, cambia el script y vuelve a correrlo.
    ========================================================== */
@@ -13,7 +13,7 @@
   --kch-term: "VT323", "Consolas", monospace;
   --kch-mono: ui-monospace, "Consolas", "DejaVu Sans Mono", monospace;
   /* el Custom CSS de top.gg (actual.css) esconde los paneles hasta que esta
-     hoja llega; si Neocities tarda o falla, no se ve el HTML crudo */
+     hoja llega; si tarda o falla, no se ve el HTML crudo */
   display: block !important;
   position: relative;
   margin: 20px 8px 0 !important;
