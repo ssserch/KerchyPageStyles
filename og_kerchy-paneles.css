@@ -1,0 +1,970 @@
+@charset "utf-8";
+/* ==========================================================
+   KERCHY · paneles animados de la descripción
+   /encrypt · /nightmode · /bridge · /ai · /play · /tree
+   Se carga con un <link> desde la descripción (súbelo a Neocities).
+   El bloque entre las marcas GENERADO lo escribe generar_paneles.py:
+   no lo edites a mano, cambia el script y vuelve a correrlo.
+   ========================================================== */
+
+/* ---------- marco común ---------- */
+.kch-panel {
+  --kch-pixel: "Pixelify Sans", "Consolas", monospace;
+  --kch-term: "VT323", "Consolas", monospace;
+  --kch-mono: ui-monospace, "Consolas", "DejaVu Sans Mono", monospace;
+  /* el Custom CSS de top.gg (actual.css) esconde los paneles hasta que esta
+     hoja llega; si Neocities tarda o falla, no se ve el HTML crudo */
+  display: block !important;
+  position: relative;
+  margin: 20px 8px 0 !important;
+  padding: 0 !important;
+  text-align: left;
+  white-space: normal !important;
+  background: #061a2b;
+  box-shadow: 0 -3px #5ab4e6, 0 3px #5ab4e6, -3px 0 #5ab4e6, 3px 0 #5ab4e6, 6px 6px 0 #030c16cc;
+}
+
+.kch-panel div { margin: 0; }
+
+/* los mensajes crecen y se encogen: que el navegador no los use de referencia
+   para el scroll, si no la página "salta" cuando un panel queda a medio ver */
+.kch-panel, .kch-panel * { overflow-anchor: none; }
+
+/* pasar el mouse por un panel lo pausa entero */
+.kch-panel:hover *, .kch-panel:hover *::before, .kch-panel:hover *::after { animation-play-state: paused !important; }
+
+.kch-panel .kch-head {
+  margin: 0 !important;
+  padding: 10px 14px 9px !important;
+  border-bottom: 2px dashed #5ab4e64d;
+  font-family: var(--kch-term) !important;
+  font-size: 19px !important;
+  line-height: 1.25 !important;
+  color: #b5d8ee !important;
+}
+
+.kch-panel .kch-head b {
+  margin-right: 8px;
+  font-family: var(--kch-pixel) !important;
+  font-size: 15px !important;
+  color: #9fe0ff !important;
+}
+
+@keyframes kch-pblink { 50% { opacity: 0; } }
+
+/* ---------- chat: los mensajes aparecen abajo y empujan a los viejos hacia arriba ---------- */
+.kch-panel .kch-feed {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  overflow: hidden;
+  padding: 4px 14px 12px !important;
+  background:
+    repeating-linear-gradient(0deg, #0000002e 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #04111c 0%, #082236 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30px);
+  mask-image: linear-gradient(180deg, transparent 0, #000 30px);
+}
+
+.kch-panel .kch-m {
+  position: relative;
+  flex: none;
+  min-height: 0;
+  max-height: 0;
+  margin-top: 0;
+  opacity: 0;
+  overflow: visible;
+  padding: 0 0 0 46px !important;
+  font-family: var(--kch-term) !important;
+  font-size: 19px !important;
+  font-style: normal;
+  line-height: 1.2 !important;
+  color: #c8eadc;
+  overflow-wrap: anywhere;
+  background:
+    var(--kch-face, var(--kch-face-mint)) 2px 2px / 32px 32px no-repeat,
+    linear-gradient(#02130c 0 0) 0 0 / 36px 36px no-repeat;
+  image-rendering: pixelated;
+  animation: steps(1, end) infinite;
+}
+
+.kch-panel .kch-k { --kch-face: var(--kch-pfp); }
+
+.kch-panel .kch-m > b {
+  display: block;
+  margin: 0 0 1px;
+  font-family: var(--kch-pixel) !important;
+  font-size: 14px !important;
+  font-weight: 700;
+  line-height: 1.25 !important;
+  color: #b6f35c !important;
+}
+
+.kch-panel .kch-k > b { color: #5cf2b8 !important; }
+
+/* etiqueta BOT como en Discord */
+.kch-panel .kch-k > b::after {
+  content: "BOT";
+  margin-left: 6px;
+  padding: 1px 4px 0;
+  font-family: var(--kch-term);
+  font-size: 14px;
+  font-weight: 400;
+  vertical-align: 1px;
+  color: #02140d;
+  background: #00cc88;
+}
+
+/* "satori used /encrypt" encima de la respuesta del bot */
+.kch-panel .kch-m > i {
+  display: block;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 1.2;
+  color: #5cf2b8aa;
+}
+
+.kch-panel .kch-m > i::before { content: "\256D\2500 "; color: #00cc8866; }
+.kch-panel .kch-m:has(> i) { background-position: 2px 21px, 0 19px; }
+
+.kch-panel .kch-m code {
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--kch-term) !important;
+  font-size: 18px !important;
+  letter-spacing: .04em;
+  color: #9dffd6 !important;
+  background: #03140d !important;
+  box-shadow: 0 0 0 1px #00cc8844;
+}
+
+.kch-panel .kch-m code::before, .kch-panel .kch-m code::after { content: none !important; }
+
+/* ||spoiler|| de Discord: se ve al pasar el mouse */
+.kch-panel em.kch-sp {
+  padding: 0 3px;
+  font-style: normal;
+  color: transparent !important;
+  background: #02130c;
+  box-shadow: 0 0 0 1px #00cc8855;
+}
+
+.kch-panel em.kch-sp:hover { color: #9dffd6 !important; background: #0b3a27; }
+
+/* "Kerchy is typing…" / "Kerchy is thinking…" */
+.kch-panel .kch-typing {
+  height: 22px;
+  padding: 0 14px !important;
+  font-family: var(--kch-term) !important;
+  font-size: 17px !important;
+  line-height: 22px !important;
+  color: #8fd0f5aa !important;
+  background: #082236;
+  opacity: 0;
+}
+
+.kch-panel .kch-typing::after { content: "."; animation: kch-dots 1.2s steps(1) infinite; }
+@keyframes kch-dots { 33% { content: ".."; } 66% { content: "..."; } }
+
+.kch-panel .kch-input {
+  padding: 9px 14px !important;
+  border-top: 2px dashed #5ab4e64d;
+  font-family: var(--kch-term) !important;
+  font-size: 19px !important;
+  line-height: 1 !important;
+  color: #8fd0f566 !important;
+  background: #04111c;
+}
+
+.kch-panel .kch-input::after { content: "_"; color: #8fd0f5; animation: kch-pblink 1.1s steps(1) infinite; }
+
+.kch-ai .kch-feed { height: 300px; }
+.kch-enc .kch-feed { height: 270px; }
+
+/* los cuerpos con alto fijo no se dibujan mientras están fuera de pantalla:
+   sus animaciones (que mueven el layout a cada paso) dejan de costar al cargar
+   y al hacer scroll. Ya tienen overflow: hidden, así que no se recorta nada nuevo */
+.kch-ai .kch-feed, .kch-enc .kch-feed, .kch-nm .kch-feed, .kch-scene {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}
+
+/* ---------- /nightmode: mensajes de una línea, los tóxicos se ponen rojos y explotan ---------- */
+.kch-nm .kch-head::after {
+  content: "\263E  ON";
+  float: right;
+  font-family: var(--kch-pixel);
+  font-size: 13px;
+  color: #b6f35c;
+  animation: kch-pblink 1.6s steps(1) infinite;
+}
+
+.kch-nm .kch-feed {
+  height: 236px;
+  background:
+    repeating-linear-gradient(0deg, #0000002e 0 1px, transparent 1px 3px),
+    radial-gradient(#b48cff40 1px, transparent 1.5px) 11px 7px / 53px 37px,
+    linear-gradient(180deg, #040c18 0%, #082236 100%);
+}
+
+.kch-nm .kch-m {
+  padding-left: 34px !important;
+  font-size: 18px !important;
+  line-height: 26px !important;
+  background-size: 24px 24px, 28px 28px;
+  background-position: 2px 1px, 0 -1px;
+}
+
+.kch-nm .kch-m > b { display: inline; margin-right: 8px; font-size: 13px !important; }
+.kch-nm .kch-tox > b { color: inherit !important; }
+
+/* chispas de la explosión */
+.kch-nm .kch-tox::after {
+  content: "";
+  position: absolute;
+  left: 140px;
+  top: 11px;
+  width: 4px;
+  height: 4px;
+  background: #ffffff;
+  box-shadow:
+    -14px -6px #ff5a6a, 12px -8px #ffd166, -22px 4px #ffb347, 20px 6px #ff5a6a,
+    -6px -14px #ffd166, 6px 12px #ffb347, -30px -10px #ff5a6a, 30px -4px #ffd166,
+    -18px 12px #ffd166, 16px -14px #ffb347, 0 -18px #ff5a6a, -2px 16px #ff5a6a,
+    -40px 0 #ffb347, 40px 2px #ff5a6a;
+  opacity: 0;
+  pointer-events: none;
+  animation: steps(1, end) infinite;
+}
+
+/* ---------- /play: canal de voz estilo Discord ---------- */
+.kch-vc .kch-vcbox {
+  padding: 12px 14px 14px !important;
+  font-family: var(--kch-pixel) !important;
+  background:
+    #111214;
+}
+
+.kch-vcbox > div { position: relative; }
+
+.kch-vc-cat {
+  padding: 0 24px 0 2px !important;
+  font-size: 13px !important;
+  line-height: 18px !important;
+  letter-spacing: .04em;
+  color: #949ba4 !important;
+}
+
+.kch-vc-cat::after { content: " v"; font-family: var(--kch-term); font-size: 15px; }
+.kch-vc-cat::before { content: "+"; position: absolute; right: 2px; top: -3px; font-size: 20px; color: #949ba4; }
+
+.kch-vc-ch {
+  margin-top: 8px !important;
+  padding: 7px 96px 7px 34px !important;
+  font-size: 16px !important;
+  font-weight: 700;
+  line-height: 20px !important;
+  color: #ffffff !important;
+  background: #232428;
+  box-shadow: 0 -2px #232428, 0 2px #232428, -2px 0 #232428, 2px 0 #232428;
+}
+
+.kch-vc-ch::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 9px;
+  width: 20px;
+  height: 16px;
+  background: #b5bac1;
+  -webkit-mask: var(--kch-ic-speaker) center / contain no-repeat;
+  mask: var(--kch-ic-speaker) center / contain no-repeat;
+  animation: kch-pblink 2.4s steps(1) infinite;
+}
+
+.kch-vc-ch::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 76px;
+  height: 18px;
+  background: #b5bac1;
+  -webkit-mask: var(--kch-ic-tools) center / contain no-repeat;
+  mask: var(--kch-ic-tools) center / contain no-repeat;
+}
+
+.kch-vc-st {
+  padding: 4px 0 6px 34px !important;
+  font-family: var(--kch-term) !important;
+  font-size: 18px !important;
+  line-height: 1.1 !important;
+  color: #949ba4 !important;
+}
+
+.kch-vc-st::before { content: "\266A  "; color: #b5bac1; }
+
+.kch-vc-u {
+  min-height: 34px;
+  padding: 5px 44px 5px 66px !important;
+  font-size: 15px !important;
+  font-weight: 700;
+  line-height: 24px !important;
+  color: #f2f3f5 !important;
+}
+
+.kch-vc-u::before {
+  content: "";
+  position: absolute;
+  left: 30px;
+  top: 5px;
+  width: 24px;
+  height: 24px;
+  background: var(--kch-face-orange) center / 24px 24px;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 2px #111214;
+}
+
+.kch-vc-u::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  width: 18px;
+  height: 18px;
+  background: #ff5a6a;
+  -webkit-mask: var(--kch-ic-micoff) center / contain no-repeat;
+  mask: var(--kch-ic-micoff) center / contain no-repeat;
+}
+
+/* Kerchy pone música: borde que se ilumina a ratos, como cuando alguien habla */
+.kch-vc-k::before {
+  background: var(--kch-pfp) center / cover;
+  animation: kch-vc-talk 4.3s steps(1, end) infinite;
+}
+
+.kch-vc-k::after {
+  -webkit-mask-image: var(--kch-ic-deaf);
+  mask-image: var(--kch-ic-deaf);
+}
+
+@keyframes kch-vc-talk {
+  0%, 21%, 34%, 58%, 63%, 88% { box-shadow: 0 0 0 2px #111214, 0 0 0 4px #23a55a, 0 0 12px 3px #23a55a88; }
+  17%, 30%, 52%, 61%, 79% { box-shadow: 0 0 0 2px #111214; }
+}
+
+/* notitas que salen de Kerchy */
+.kch-vc-k > i { font-style: normal; }
+
+.kch-vc-k > i::before, .kch-vc-k > i::after {
+  content: "\266A";
+  position: absolute;
+  left: 50px;
+  top: 2px;
+  font-family: var(--kch-pixel);
+  font-size: 13px;
+  font-weight: 400;
+  color: #f2f3f5;
+  opacity: 0;
+  animation: kch-note 2.6s steps(6) infinite;
+}
+
+.kch-vc-k > i::after { content: "\266B"; left: 40px; color: #b5bac1; animation-delay: -1.3s; }
+
+@keyframes kch-note {
+  0% { opacity: 0; translate: 0 6px; }
+  15% { opacity: 1; }
+  100% { opacity: 0; translate: 10px -22px; }
+}
+
+.kch-vc-s { color: #ffd9a8 !important; }
+.kch-vc-s::before { background: var(--kch-pfp-sopas) center / cover; }
+
+.kch-vc-inv {
+  margin-top: 4px !important;
+  padding: 6px 30px 6px 34px !important;
+  font-family: var(--kch-term) !important;
+  font-size: 18px !important;
+  line-height: 20px !important;
+  color: #949ba4 !important;
+}
+
+.kch-vc-inv::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 18px;
+  height: 16px;
+  background: #949ba4;
+  -webkit-mask: var(--kch-ic-userplus) center / contain no-repeat;
+  mask: var(--kch-ic-userplus) center / contain no-repeat;
+}
+
+.kch-vc-inv::after { content: ">"; position: absolute; right: 10px; top: 6px; }
+
+/* ---------- /tree: subida de nivel + "yay" + el árbol del servidor ---------- */
+.kch-com .kch-feed {
+  justify-content: flex-start !important;
+  padding-top: 2px !important;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.kch-com .kch-m { max-height: none; margin-top: 12px; }
+
+.kch-panel em.kch-ment {
+  padding: 0 3px;
+  font-style: normal;
+  color: #d6ecff !important;
+  background: #2f6fd666;
+}
+
+.kch-panel em.kch-spk {
+  font-style: normal;
+  color: #b6f35c !important;
+  animation: kch-pblink .8s steps(1) infinite;
+}
+
+/* tarjeta de nivel: guiño pixelado al fondo de Windows XP */
+.kch-lvl {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  column-gap: 12px;
+  max-width: 430px;
+  min-height: 70px;
+  margin-top: 8px !important;
+  padding: 12px 14px 20px 94px !important;
+  color: #ffffff;
+  background:
+    var(--kch-pfp-koishi) 14px 12px / 64px 64px no-repeat,
+    linear-gradient(#02130c 0 0) 12px 10px / 68px 68px no-repeat,
+    linear-gradient(90deg, #02130cb8 0 32%, #02130c1a 85%),
+    repeating-conic-gradient(#0000001a 0 25%, transparent 0 50%) 0 0 / 4px 4px,
+    radial-gradient(80% 75% at 22% 118%, #4d9e38 0 72%, transparent 72%),
+    radial-gradient(75% 65% at 92% 122%, #5cc93a 0 75%, transparent 75%),
+    linear-gradient(180deg, #2f6fd6 0%, #8fc1ff 85%);
+  image-rendering: pixelated;
+  box-shadow: 0 -3px #e6fff4, 0 3px #e6fff4, -3px 0 #e6fff4, 3px 0 #e6fff4, 7px 7px 0 #02130c;
+}
+
+.kch-lvl > div { line-height: 1.1 !important; }
+.kch-lvl-name { font-family: var(--kch-pixel) !important; font-size: 22px !important; font-weight: 700; text-shadow: 2px 2px 0 #02130c; }
+.kch-lvl-n { font-family: var(--kch-term) !important; font-size: 30px !important; text-align: right; text-shadow: 2px 2px 0 #02130c; }
+.kch-lvl-up { font-family: var(--kch-term) !important; font-size: 21px !important; color: #b6f35c !important; text-shadow: 2px 2px 0 #02130c; }
+.kch-lvl-xp { font-family: var(--kch-term) !important; font-size: 18px !important; text-align: right; color: #e6fff4 !important; text-shadow: 2px 2px 0 #02130c; }
+
+/* barra de XP: se llena, sube de nivel y vuelve casi a cero */
+.kch-lvl::after {
+  content: "";
+  position: absolute;
+  left: 94px;
+  right: 14px;
+  bottom: 8px;
+  height: 6px;
+  background: linear-gradient(#b6f35c 0 0) 0 0 / 2% 100% no-repeat, #02130c;
+  box-shadow: 0 0 0 2px #02130c;
+  animation: steps(1, end) infinite;
+}
+
+/* embed del bot */
+.kch-embed {
+  max-width: 430px;
+  margin-top: 6px !important;
+  padding: 10px 12px 12px 16px !important;
+  background: #161719;
+  box-shadow: inset 4px 0 #b6f35c, 0 0 0 2px #232428;
+}
+
+.kch-emb-t { font-family: var(--kch-term) !important; font-size: 21px !important; letter-spacing: .03em; line-height: 1.3 !important; color: #ffffff !important; }
+.kch-emb-d { margin-top: 4px !important; font-family: var(--kch-term) !important; font-size: 19px !important; line-height: 1.2 !important; color: #dbdee1 !important; }
+.kch-emb-d strong { color: #ffffff !important; }
+
+/* el árbol: 4 capas de texto encimadas (hojas oscuras, hojas claras, tronco, estrellas) */
+.kch-tree {
+  position: relative;
+  margin-top: 8px !important;
+  padding: 8px 10px !important;
+  box-sizing: content-box;
+  font-family: var(--kch-mono) !important;
+  font-size: 12px !important;
+  line-height: 13px !important;
+  background: #03120c;
+  box-shadow: 0 0 0 2px #0b3a27;
+  animation: steps(18, end) infinite;
+}
+
+.kch-tree > i { position: absolute; inset: 0; font-style: normal; }
+
+.kch-tree::before, .kch-tree::after, .kch-tree > i::before, .kch-tree > i::after {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  white-space: pre;
+  font: inherit;
+}
+
+.kch-tree::before { color: #2e9a6a; }
+.kch-tree::after { color: #b8ffe2; }
+.kch-tree > i::before { color: #a07a46; }
+.kch-tree > i::after { color: #ffd166; animation: kch-twinkle 2.2s steps(1) infinite; }
+
+@keyframes kch-twinkle { 30% { opacity: .35; } 60% { opacity: .8; } 80% { opacity: .2; } }
+
+/* ---------- /bridge: dos islas flotantes de bloques (servidores), puente y mensajes ---------- */
+.kch-scene {
+  position: relative;
+  height: 130px;
+  margin: 0 !important;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(0deg, #0000002e 0 1px, transparent 1px 3px),
+    radial-gradient(#5cf2b855 1px, transparent 1.5px) 7px 9px / 41px 31px,
+    radial-gradient(#b6f35c40 1px, transparent 1.5px) 23px 17px / 67px 47px,
+    linear-gradient(180deg, #04111c 0%, #082236 100%);
+}
+
+/* suelo: la línea de abajo, con agua que se mueve */
+.kch-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  margin: 0 !important;
+  background: #00cc88;
+}
+
+.kch-ground::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 7px;
+  background:
+    linear-gradient(90deg, #5cf2b866 0 6px, transparent 6px) 0 0 / 16px 2px repeat-x,
+    linear-gradient(90deg, transparent 0 8px, #00cc8855 8px 14px, transparent 14px) 0 5px / 16px 2px repeat-x;
+  animation: kch-waves 1.6s steps(4) infinite;
+}
+
+@keyframes kch-waves { to { background-position: 16px 0, -16px 5px; } }
+
+/* islas: bloques de 12px (pasto, tierra, piedra) en pirámide invertida */
+.kch-isl {
+  position: absolute;
+  bottom: 18px;
+  width: 96px;
+  height: 110px;
+  margin: 0 !important;
+}
+
+.kch-isl-a { left: 4%; }
+.kch-isl-b { right: 4%; }
+
+/* sombra en el agua */
+.kch-isl::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  bottom: -12px;
+  width: 48px;
+  height: 3px;
+  background: #00000066;
+}
+
+.kch-isl::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 96px;
+  height: 60px;
+  background:
+    linear-gradient(90deg, #00000038 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(#00000038 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(#b6f35c 0 0) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, #3f8a2c 0 3px, transparent 3px 5px, #3f8a2c 5px 6px, transparent 6px 9px) 0 7px / 100% 4px no-repeat,
+    linear-gradient(#5cc93a 0 0) 0 0 / 100% 7px no-repeat,
+    repeating-conic-gradient(#00000026 0 25%, transparent 0 50%) 0 0 / 6px 6px,
+    linear-gradient(#5f6b66 0 0) 0 36px / 100% 24px no-repeat,
+    #6b4a2b;
+  clip-path: polygon(0 0, 96px 0, 96px 24px, 84px 24px, 84px 36px, 72px 36px, 72px 48px, 60px 48px, 60px 60px, 36px 60px, 36px 48px, 24px 48px, 24px 36px, 12px 36px, 12px 24px, 0 24px);
+}
+
+.kch-isl-name {
+  position: absolute;
+  top: 0;
+  left: -20px;
+  right: -20px;
+  margin: 0 !important;
+  text-align: center;
+  font-family: var(--kch-term) !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  color: #9dffd6;
+  white-space: nowrap;
+}
+
+/* bandera de cada servidor: mástil + tela que ondea en 4 cuadros */
+.kch-flag {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  width: 3px;
+  height: 30px;
+  margin: 0 0 0 -13px !important;
+  z-index: 1;
+  background: #e6fff4;
+  filter: drop-shadow(2px 2px 0 #02130c);
+}
+
+.kch-flag::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -1px;
+  width: 5px;
+  height: 3px;
+  background: #b6f35c;
+}
+
+.kch-flag::after {
+  content: "\2665";
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  width: 24px;
+  height: 18px;
+  padding-bottom: 4px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  font-family: var(--kch-pixel);
+  font-size: 11px;
+  line-height: 1;
+  color: #02130c;
+  background:
+    linear-gradient(#ffffff33 0 0) 0 0 / 100% 2px no-repeat,
+    #00cc88;
+  animation: kch-wave .9s steps(1, end) infinite;
+}
+
+.kch-isl-b .kch-flag::after {
+  content: "\2726";
+  background:
+    linear-gradient(#ffffff33 0 0) 0 0 / 100% 2px no-repeat,
+    #b6f35c;
+  animation-delay: -.45s;
+}
+
+@keyframes kch-wave {
+  0% { clip-path: polygon(0 0px, 25% 0px, 25% 1px, 50% 1px, 50% 3px, 75% 3px, 75% 2px, 100% 2px, 100% 16px, 75% 16px, 75% 17px, 50% 17px, 50% 15px, 25% 15px, 25% 14px, 0 14px); }
+  25% { clip-path: polygon(0 0px, 25% 0px, 25% 0px, 50% 0px, 50% 2px, 75% 2px, 75% 3px, 100% 3px, 100% 17px, 75% 17px, 75% 16px, 50% 16px, 50% 14px, 25% 14px, 25% 14px, 0 14px); }
+  50% { clip-path: polygon(0 0px, 25% 0px, 25% 2px, 50% 2px, 50% 0px, 75% 0px, 75% 2px, 100% 2px, 100% 16px, 75% 16px, 75% 14px, 50% 14px, 50% 16px, 25% 16px, 25% 14px, 0 14px); }
+  75% { clip-path: polygon(0 0px, 25% 0px, 25% 3px, 50% 3px, 50% 2px, 75% 2px, 75% 0px, 100% 0px, 100% 14px, 75% 14px, 75% 16px, 50% 16px, 50% 17px, 25% 17px, 25% 14px, 0 14px); }
+}
+
+/* puente de tablones con cerca, al ras del pasto */
+.kch-deck {
+  position: absolute;
+  left: calc(4% + 94px);
+  right: calc(4% + 94px);
+  bottom: 72px;
+  height: 6px;
+  margin: 0 !important;
+  background: repeating-linear-gradient(90deg, #a07a46 0 11px, #6e522d 11px 12px);
+  box-shadow: 0 2px #3d2c17;
+}
+
+.kch-deck::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 12px;
+  background:
+    linear-gradient(#a07a46 0 0) 0 2px / 100% 2px no-repeat,
+    linear-gradient(#a07a46 0 0) 0 7px / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, #7d5f36 0 3px, transparent 3px 18px);
+}
+
+/* mensajes: burbujas de píxel que cruzan el puente en los dos sentidos */
+.kch-msg {
+  position: absolute;
+  z-index: 2;
+  margin: 0 !important;
+  padding: 2px 5px 1px !important;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--kch-term) !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  color: #02140d;
+  background: #9dffd6;
+  box-shadow: 0 -2px #02130c, 0 2px #02130c, -2px 0 #02130c, 2px 0 #02130c;
+  opacity: 0;
+}
+
+.kch-msg::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 4px;
+  height: 4px;
+  background: inherit;
+  box-shadow: -2px 0 #02130c, 2px 0 #02130c, 0 2px #02130c;
+}
+
+.kch-ab { bottom: 84px; animation: kch-ab 6s steps(40) infinite, kch-hop .5s steps(1) infinite; }
+.kch-ab::after { left: 5px; }
+
+.kch-ba { bottom: 106px; background: #b6f35c; animation: kch-ba 6s steps(40) -1.5s infinite, kch-hop .5s steps(1) infinite; }
+.kch-ba::after { right: 5px; }
+
+.kch-ab.kch-late { animation-delay: -3s, 0s; }
+.kch-ba.kch-late { animation-delay: -4.5s, 0s; }
+
+@keyframes kch-ab { 0% { left: calc(4% + 112px); opacity: 0; } 7%, 90% { opacity: 1; } 100% { left: calc(96% - 112px); opacity: 0; } }
+@keyframes kch-ba { 0% { left: calc(96% - 112px); opacity: 0; } 7%, 90% { opacity: 1; } 100% { left: calc(4% + 112px); opacity: 0; } }
+@keyframes kch-hop { 50% { translate: 0 -2px; } }
+
+/* ---------- celular ---------- */
+@media (max-width: 600px) {
+  .kch-panel .kch-head { font-size: 16px !important; padding: 8px 10px 7px !important; }
+  .kch-panel .kch-m { font-size: 17px !important; }
+  .kch-nm .kch-m { font-size: 16px !important; }
+  .kch-isl-name { font-size: 14px !important; }
+  .kch-msg { font-size: 14px !important; }
+  .kch-lvl { padding-left: 86px !important; background-position: 10px 12px, 8px 10px, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  .kch-lvl::after { left: 86px; }
+  .kch-lvl-name { font-size: 17px !important; }
+  .kch-lvl-n { font-size: 24px !important; }
+}
+
+/* ---------- sin animaciones si el sistema lo pide ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .kch-panel *, .kch-panel *::before, .kch-panel *::after { animation: none !important; }
+  .kch-panel .kch-m { max-height: none; opacity: 1; margin-top: 10px; }
+  .kch-nm .kch-tox { display: none !important; }
+  .kch-panel .kch-typing, .kch-msg.kch-late { display: none !important; }
+  .kch-msg { opacity: 1; }
+  .kch-ab { left: 38%; }
+  .kch-ba { left: 62%; }
+}
+
+/* ===== GENERADO: inicio ===== */
+.kch-panel {
+  --kch-pfp: url("https://kerchy.neocities.org/img/kerchypfp.png");
+  --kch-pfp-koishi: url("https://kerchy.neocities.org/img/anuncios.png");
+  --kch-pfp-sopas: url("https://kerchy.neocities.org/img/sopaspfp.png");
+  --kch-face-mint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230b3a27'/%3E%3Cpath fill='%235cf2b8' d='M1 0h6v1h-6zM0 1h8v1h-8zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1z'/%3E%3Cpath fill='%23ffe3c9' d='M1 2h6v1h-6zM1 3h1v1h-1zM3 3h2v1h-2zM6 3h1v1h-1zM0 4h8v1h-8zM0 5h3v1h-3zM5 5h3v1h-3zM1 6h6v1h-6zM2 7h4v1h-4z'/%3E%3Cpath fill='%2302130c' d='M2 3h1v1h-1zM5 3h1v1h-1z'/%3E%3Cpath fill='%23d9546a' d='M3 5h2v1h-2z'/%3E%3C/svg%3E");
+  --kch-face-lime: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230b3a27'/%3E%3Cpath fill='%23b6f35c' d='M1 0h6v1h-6zM0 1h8v1h-8zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1z'/%3E%3Cpath fill='%23ffe3c9' d='M1 2h6v1h-6zM1 3h1v1h-1zM3 3h2v1h-2zM6 3h1v1h-1zM0 4h8v1h-8zM0 5h3v1h-3zM5 5h3v1h-3zM1 6h6v1h-6zM2 7h4v1h-4z'/%3E%3Cpath fill='%2302130c' d='M2 3h1v1h-1zM5 3h1v1h-1z'/%3E%3Cpath fill='%23d9546a' d='M3 5h2v1h-2z'/%3E%3C/svg%3E");
+  --kch-face-pink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230b3a27'/%3E%3Cpath fill='%23ff9ad5' d='M1 0h6v1h-6zM0 1h8v1h-8zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1z'/%3E%3Cpath fill='%23ffe3c9' d='M1 2h6v1h-6zM1 3h1v1h-1zM3 3h2v1h-2zM6 3h1v1h-1zM0 4h8v1h-8zM0 5h3v1h-3zM5 5h3v1h-3zM1 6h6v1h-6zM2 7h4v1h-4z'/%3E%3Cpath fill='%2302130c' d='M2 3h1v1h-1zM5 3h1v1h-1z'/%3E%3Cpath fill='%23d9546a' d='M3 5h2v1h-2z'/%3E%3C/svg%3E");
+  --kch-face-purple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230b3a27'/%3E%3Cpath fill='%23b48cff' d='M1 0h6v1h-6zM0 1h8v1h-8zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1z'/%3E%3Cpath fill='%23ffe3c9' d='M1 2h6v1h-6zM1 3h1v1h-1zM3 3h2v1h-2zM6 3h1v1h-1zM0 4h8v1h-8zM0 5h3v1h-3zM5 5h3v1h-3zM1 6h6v1h-6zM2 7h4v1h-4z'/%3E%3Cpath fill='%2302130c' d='M2 3h1v1h-1zM5 3h1v1h-1z'/%3E%3Cpath fill='%23d9546a' d='M3 5h2v1h-2z'/%3E%3C/svg%3E");
+  --kch-face-orange: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230b3a27'/%3E%3Cpath fill='%23ff9a3c' d='M1 0h6v1h-6zM0 1h8v1h-8zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1z'/%3E%3Cpath fill='%23ffe3c9' d='M1 2h6v1h-6zM1 3h1v1h-1zM3 3h2v1h-2zM6 3h1v1h-1zM0 4h8v1h-8zM0 5h3v1h-3zM5 5h3v1h-3zM1 6h6v1h-6zM2 7h4v1h-4z'/%3E%3Cpath fill='%2302130c' d='M2 3h1v1h-1zM5 3h1v1h-1z'/%3E%3Cpath fill='%23d9546a' d='M3 5h2v1h-2z'/%3E%3C/svg%3E");
+  --kch-face-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230b3a27'/%3E%3Cpath fill='%23ff6b5a' d='M1 0h6v1h-6zM0 1h8v1h-8zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1z'/%3E%3Cpath fill='%23ffe3c9' d='M1 2h6v1h-6zM1 3h1v1h-1zM3 3h2v1h-2zM6 3h1v1h-1zM0 4h8v1h-8zM0 5h3v1h-3zM5 5h3v1h-3zM1 6h6v1h-6zM2 7h4v1h-4z'/%3E%3Cpath fill='%2302130c' d='M2 3h1v1h-1zM5 3h1v1h-1z'/%3E%3Cpath fill='%23d9546a' d='M3 5h2v1h-2z'/%3E%3C/svg%3E");
+  --kch-face-cream: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230b3a27'/%3E%3Cpath fill='%23f5f0d0' d='M1 0h6v1h-6zM0 1h8v1h-8zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1z'/%3E%3Cpath fill='%23ffe3c9' d='M1 2h6v1h-6zM1 3h1v1h-1zM3 3h2v1h-2zM6 3h1v1h-1zM0 4h8v1h-8zM0 5h3v1h-3zM5 5h3v1h-3zM1 6h6v1h-6zM2 7h4v1h-4z'/%3E%3Cpath fill='%2302130c' d='M2 3h1v1h-1zM5 3h1v1h-1z'/%3E%3Cpath fill='%23d9546a' d='M3 5h2v1h-2z'/%3E%3C/svg%3E");
+  --kch-face-gray: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230b3a27'/%3E%3Cpath fill='%238aa39a' d='M1 0h6v1h-6zM0 1h8v1h-8zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1z'/%3E%3Cpath fill='%23ffe3c9' d='M1 2h6v1h-6zM1 3h1v1h-1zM3 3h2v1h-2zM6 3h1v1h-1zM0 4h8v1h-8zM0 5h3v1h-3zM5 5h3v1h-3zM1 6h6v1h-6zM2 7h4v1h-4z'/%3E%3Cpath fill='%2302130c' d='M2 3h1v1h-1zM5 3h1v1h-1z'/%3E%3Cpath fill='%23d9546a' d='M3 5h2v1h-2z'/%3E%3C/svg%3E");
+  --kch-face-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230b3a27'/%3E%3Cpath fill='%2339403d' d='M1 0h6v1h-6zM0 1h8v1h-8zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1z'/%3E%3Cpath fill='%23ffe3c9' d='M1 2h6v1h-6zM1 3h1v1h-1zM3 3h2v1h-2zM6 3h1v1h-1zM0 4h8v1h-8zM0 5h3v1h-3zM5 5h3v1h-3zM1 6h6v1h-6zM2 7h4v1h-4z'/%3E%3Cpath fill='%2302130c' d='M2 3h1v1h-1zM5 3h1v1h-1z'/%3E%3Cpath fill='%23d9546a' d='M3 5h2v1h-2z'/%3E%3C/svg%3E");
+  --kch-ic-speaker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v1h-1zM3 1h2v1h-2zM7 1h1v1h-1zM0 2h5v1h-5zM8 2h1v1h-1zM0 3h5v1h-5zM6 3h1v1h-1zM8 3h1v1h-1zM0 4h5v1h-5zM6 4h1v1h-1zM8 4h1v1h-1zM0 5h5v1h-5zM8 5h1v1h-1zM3 6h2v1h-2zM7 6h1v1h-1zM4 7h1v1h-1z'/%3E%3C/svg%3E");
+  --kch-ic-userplus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h2v1h-2zM2 1h4v1h-4zM2 2h4v1h-4zM8 2h1v1h-1zM3 3h2v1h-2zM7 3h3v1h-3zM8 4h1v1h-1zM1 5h6v1h-6zM0 6h8v1h-8zM0 7h8v1h-8z'/%3E%3C/svg%3E");
+  --kch-ic-micoff: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM4 0h2v1h-2zM1 1h1v1h-1zM3 1h4v1h-4zM2 2h1v1h-1zM4 2h3v1h-3zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h2v1h-2zM8 3h1v1h-1zM1 4h1v1h-1zM3 4h2v1h-2zM6 4h1v1h-1zM8 4h1v1h-1zM1 5h1v1h-1zM4 5h2v1h-2zM8 5h1v1h-1zM2 6h2v1h-2zM6 6h1v1h-1zM4 7h2v1h-2zM7 7h1v1h-1zM3 8h4v1h-4zM8 8h1v1h-1zM9 9h1v1h-1z'/%3E%3C/svg%3E");
+  --kch-ic-deaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM1 1h1v1h-1zM3 1h4v1h-4zM2 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM8 4h1v1h-1zM0 5h3v1h-3zM5 5h1v1h-1zM7 5h3v1h-3zM0 6h3v1h-3zM6 6h1v1h-1zM8 6h2v1h-2zM0 7h3v1h-3zM7 7h1v1h-1zM9 7h1v1h-1zM0 8h3v1h-3zM7 8h2v1h-2zM9 9h1v1h-1z'/%3E%3C/svg%3E");
+  --kch-ic-tools: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h7v1h-7zM0 1h9v1h-9zM0 2h9v1h-9zM0 3h9v1h-9zM0 4h9v1h-9zM1 5h7v1h-7zM2 6h2v1h-2zM2 7h1v1h-1zM16 0h2v1h-2zM15 1h4v1h-4zM15 2h4v1h-4zM21 2h1v1h-1zM16 3h2v1h-2zM20 3h3v1h-3zM21 4h1v1h-1zM14 5h6v1h-6zM13 6h8v1h-8zM13 7h8v1h-8zM29 0h1v1h-1zM31 0h1v1h-1zM33 0h1v1h-1zM28 1h7v1h-7zM27 2h3v1h-3zM33 2h3v1h-3zM28 3h1v1h-1zM34 3h1v1h-1zM27 4h2v1h-2zM34 4h2v1h-2zM28 5h1v1h-1zM34 5h1v1h-1zM27 6h3v1h-3zM33 6h3v1h-3zM28 7h7v1h-7zM29 8h1v1h-1zM31 8h1v1h-1zM33 8h1v1h-1z'/%3E%3C/svg%3E");
+}
+.kch-panel .kch-f-mint { --kch-face: var(--kch-face-mint); }
+.kch-panel .kch-f-lime { --kch-face: var(--kch-face-lime); }
+.kch-panel .kch-f-pink { --kch-face: var(--kch-face-pink); }
+.kch-panel .kch-f-purple { --kch-face: var(--kch-face-purple); }
+.kch-panel .kch-f-orange { --kch-face: var(--kch-face-orange); }
+.kch-panel .kch-f-red { --kch-face: var(--kch-face-red); }
+.kch-panel .kch-f-cream { --kch-face: var(--kch-face-cream); }
+.kch-panel .kch-f-gray { --kch-face: var(--kch-face-gray); }
+.kch-panel .kch-f-ink { --kch-face: var(--kch-face-ink); }
+.kch-panel .kch-p-koishi { --kch-face: var(--kch-pfp-koishi); }
+.kch-panel .kch-p-sopas { --kch-face: var(--kch-pfp-sopas); }
+
+.kch-enc .kch-m { animation-duration: 39.80s; }
+.kch-enc .kch-feed { animation: kch-enc-fade 39.80s linear infinite; }
+@keyframes kch-enc-fade { 0% { opacity: 1; } 98.744% { opacity: 1; } 99.874% { opacity: 0; } 100% { opacity: 0; } }
+.kch-enc .kch-typing { animation: kch-enc-typing 39.80s steps(1, end) infinite; }
+@keyframes kch-enc-typing { 0% { opacity: 0; } 5.025% { opacity: 1; } 7.035% { opacity: 0; } 10.553% { opacity: 1; } 12.563% { opacity: 0; } 16.08% { opacity: 1; } 18.09% { opacity: 0; } 21.608% { opacity: 1; } 23.618% { opacity: 0; } 27.136% { opacity: 1; } 29.146% { opacity: 0; } 32.663% { opacity: 1; } 34.673% { opacity: 0; } 38.191% { opacity: 1; } 40.201% { opacity: 0; } 43.719% { opacity: 1; } 45.729% { opacity: 0; } 49.246% { opacity: 1; } 51.256% { opacity: 0; } 54.774% { opacity: 1; } 56.784% { opacity: 0; } 60.302% { opacity: 1; } 62.312% { opacity: 0; } 65.829% { opacity: 1; } 67.839% { opacity: 0; } 71.357% { opacity: 1; } 73.367% { opacity: 0; } 76.884% { opacity: 1; } 78.894% { opacity: 0; } 82.412% { opacity: 1; } 84.422% { opacity: 0; } 87.94% { opacity: 1; } 89.95% { opacity: 0; } 100% { opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(1) { animation-name: kch-enc-1; }
+@keyframes kch-enc-1 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 7.035% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(2) { animation-name: kch-enc-2; }
+@keyframes kch-enc-2 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 12.563% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(3) { animation-name: kch-enc-3; }
+@keyframes kch-enc-3 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 18.09% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(4) { animation-name: kch-enc-4; }
+@keyframes kch-enc-4 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 23.618% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(5) { animation-name: kch-enc-5; }
+@keyframes kch-enc-5 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 29.146% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(6) { animation-name: kch-enc-6; }
+@keyframes kch-enc-6 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 34.673% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(7) { animation-name: kch-enc-7; }
+@keyframes kch-enc-7 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 40.201% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(8) { animation-name: kch-enc-8; }
+@keyframes kch-enc-8 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 45.729% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(9) { animation-name: kch-enc-9; }
+@keyframes kch-enc-9 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 51.256% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(10) { animation-name: kch-enc-10; }
+@keyframes kch-enc-10 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 56.784% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(11) { animation-name: kch-enc-11; }
+@keyframes kch-enc-11 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 62.312% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(12) { animation-name: kch-enc-12; }
+@keyframes kch-enc-12 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 67.839% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(13) { animation-name: kch-enc-13; }
+@keyframes kch-enc-13 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 73.367% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(14) { animation-name: kch-enc-14; }
+@keyframes kch-enc-14 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 78.894% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(15) { animation-name: kch-enc-15; }
+@keyframes kch-enc-15 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 84.422% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-enc .kch-feed > :nth-child(16) { animation-name: kch-enc-16; }
+@keyframes kch-enc-16 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 89.95% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+
+.kch-nm .kch-m, .kch-nm .kch-tox::after { animation-duration: 23.40s; }
+.kch-nm .kch-feed { animation: kch-nm-fade 23.40s linear infinite; }
+@keyframes kch-nm-fade { 0% { opacity: 1; } 97.863% { opacity: 1; } 99.786% { opacity: 0; } 100% { opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(1) { animation-name: kch-nm-1; }
+@keyframes kch-nm-1 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 8.12% { max-height: 400px; margin-top: 6px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(2) { animation-name: kch-nm-2; }
+@keyframes kch-nm-2 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 14.53% { max-height: 400px; margin-top: 6px; opacity: 1; color: #c8eadc; translate: 0 0; } 17.094% { color: #ff5a6a; translate: 2px 0; } 17.521% { translate: -2px 0; } 17.949% { translate: 2px 0; } 18.376% { translate: -2px 0; } 18.803% { translate: 0 0; } 19.231% { color: transparent; background-size: 0 0, 0 0; } 21.368% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(2)::after { animation-name: kch-nmx-2; }
+@keyframes kch-nmx-2 { 0% { opacity: 0; transform: scale(.3); } 19.231% { opacity: 1; transform: scale(.5); } 19.744% { transform: scale(1); } 20.256% { transform: scale(1.5); opacity: .7; } 20.855% { opacity: 0; } 100% { opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(3) { animation-name: kch-nm-3; }
+@keyframes kch-nm-3 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 20.94% { max-height: 400px; margin-top: 6px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(4) { animation-name: kch-nm-4; }
+@keyframes kch-nm-4 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 27.35% { max-height: 400px; margin-top: 6px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(5) { animation-name: kch-nm-5; }
+@keyframes kch-nm-5 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 33.761% { max-height: 400px; margin-top: 6px; opacity: 1; color: #c8eadc; translate: 0 0; } 36.325% { color: #ff5a6a; translate: 2px 0; } 36.752% { translate: -2px 0; } 37.179% { translate: 2px 0; } 37.607% { translate: -2px 0; } 38.034% { translate: 0 0; } 38.462% { color: transparent; background-size: 0 0, 0 0; } 40.598% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(5)::after { animation-name: kch-nmx-5; }
+@keyframes kch-nmx-5 { 0% { opacity: 0; transform: scale(.3); } 38.462% { opacity: 1; transform: scale(.5); } 38.974% { transform: scale(1); } 39.487% { transform: scale(1.5); opacity: .7; } 40.085% { opacity: 0; } 100% { opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(6) { animation-name: kch-nm-6; }
+@keyframes kch-nm-6 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 40.171% { max-height: 400px; margin-top: 6px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(7) { animation-name: kch-nm-7; }
+@keyframes kch-nm-7 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 46.581% { max-height: 400px; margin-top: 6px; opacity: 1; color: #c8eadc; translate: 0 0; } 49.145% { color: #ff5a6a; translate: 2px 0; } 49.573% { translate: -2px 0; } 50% { translate: 2px 0; } 50.427% { translate: -2px 0; } 50.855% { translate: 0 0; } 51.282% { color: transparent; background-size: 0 0, 0 0; } 53.419% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(7)::after { animation-name: kch-nmx-7; }
+@keyframes kch-nmx-7 { 0% { opacity: 0; transform: scale(.3); } 51.282% { opacity: 1; transform: scale(.5); } 51.795% { transform: scale(1); } 52.308% { transform: scale(1.5); opacity: .7; } 52.906% { opacity: 0; } 100% { opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(8) { animation-name: kch-nm-8; }
+@keyframes kch-nm-8 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 52.991% { max-height: 400px; margin-top: 6px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(9) { animation-name: kch-nm-9; }
+@keyframes kch-nm-9 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 59.402% { max-height: 400px; margin-top: 6px; opacity: 1; color: #c8eadc; translate: 0 0; } 61.966% { color: #ff5a6a; translate: 2px 0; } 62.393% { translate: -2px 0; } 62.821% { translate: 2px 0; } 63.248% { translate: -2px 0; } 63.675% { translate: 0 0; } 64.103% { color: transparent; background-size: 0 0, 0 0; } 66.239% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(9)::after { animation-name: kch-nmx-9; }
+@keyframes kch-nmx-9 { 0% { opacity: 0; transform: scale(.3); } 64.103% { opacity: 1; transform: scale(.5); } 64.615% { transform: scale(1); } 65.128% { transform: scale(1.5); opacity: .7; } 65.726% { opacity: 0; } 100% { opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(10) { animation-name: kch-nm-10; }
+@keyframes kch-nm-10 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 65.812% { max-height: 400px; margin-top: 6px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(11) { animation-name: kch-nm-11; }
+@keyframes kch-nm-11 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 72.222% { max-height: 400px; margin-top: 6px; opacity: 1; color: #c8eadc; translate: 0 0; } 74.786% { color: #ff5a6a; translate: 2px 0; } 75.214% { translate: -2px 0; } 75.641% { translate: 2px 0; } 76.068% { translate: -2px 0; } 76.496% { translate: 0 0; } 76.923% { color: transparent; background-size: 0 0, 0 0; } 79.06% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(11)::after { animation-name: kch-nmx-11; }
+@keyframes kch-nmx-11 { 0% { opacity: 0; transform: scale(.3); } 76.923% { opacity: 1; transform: scale(.5); } 77.436% { transform: scale(1); } 77.949% { transform: scale(1.5); opacity: .7; } 78.547% { opacity: 0; } 100% { opacity: 0; } }
+.kch-nm .kch-feed > :nth-child(12) { animation-name: kch-nm-12; }
+@keyframes kch-nm-12 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 78.632% { max-height: 400px; margin-top: 6px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+
+
+.kch-ai .kch-m { animation-duration: 105.03s; }
+.kch-ai .kch-feed { animation: kch-ai-fade 105.03s linear infinite; }
+@keyframes kch-ai-fade { 0% { opacity: 1; } 27.977% { opacity: 1; } 28.405% { opacity: 0; } 28.596% { opacity: 1; } 54.453% { opacity: 1; } 54.882% { opacity: 0; } 55.072% { opacity: 1; } 74.755% { opacity: 1; } 75.184% { opacity: 0; } 75.374% { opacity: 1; } 99.524% { opacity: 1; } 99.952% { opacity: 0; } 100% { opacity: 0; } }
+.kch-ai .kch-typing { animation: kch-ai-typing 105.03s steps(1, end) infinite; }
+@keyframes kch-ai-typing { 0% { opacity: 0; } 3.557% { opacity: 1; } 4.954% { opacity: 0; } 8.269% { opacity: 1; } 10.141% { opacity: 0; } 12.764% { opacity: 1; } 15.112% { opacity: 0; } 18.34% { opacity: 1; } 20.911% { opacity: 0; } 23.058% { opacity: 1; } 25.12% { opacity: 0; } 31.707% { opacity: 1; } 33.421% { opacity: 0; } 35.87% { opacity: 1; } 38.504% { opacity: 0; } 40.954% { opacity: 1; } 43.207% { opacity: 0; } 45.354% { opacity: 1; } 47.099% { opacity: 0; } 50.327% { opacity: 1; } 51.597% { opacity: 0; } 58.443% { opacity: 1; } 60.411% { opacity: 0; } 63.12% { opacity: 1; } 64.643% { opacity: 0; } 66.487% { opacity: 1; } 68.296% { opacity: 0; } 70.788% { opacity: 1; } 71.899% { opacity: 0; } 78.27% { opacity: 1; } 79.952% { opacity: 0; } 82.488% { opacity: 1; } 84.677% { opacity: 0; } 87.473% { opacity: 1; } 88.774% { opacity: 0; } 91.743% { opacity: 1; } 93.552% { opacity: 0; } 95.525% { opacity: 1; } 96.668% { opacity: 0; } 100% { opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(1) { animation-name: kch-ai-1; }
+@keyframes kch-ai-1 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 3.081% { max-height: 400px; margin-top: 10px; opacity: 1; } 28.453% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(2) { animation-name: kch-ai-2; }
+@keyframes kch-ai-2 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 4.954% { max-height: 400px; margin-top: 10px; opacity: 1; } 28.453% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(3) { animation-name: kch-ai-3; }
+@keyframes kch-ai-3 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 7.793% { max-height: 400px; margin-top: 10px; opacity: 1; } 28.453% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(4) { animation-name: kch-ai-4; }
+@keyframes kch-ai-4 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 10.141% { max-height: 400px; margin-top: 10px; opacity: 1; } 28.453% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(5) { animation-name: kch-ai-5; }
+@keyframes kch-ai-5 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 12.288% { max-height: 400px; margin-top: 10px; opacity: 1; } 28.453% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(6) { animation-name: kch-ai-6; }
+@keyframes kch-ai-6 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 15.112% { max-height: 400px; margin-top: 10px; opacity: 1; } 28.453% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(7) { animation-name: kch-ai-7; }
+@keyframes kch-ai-7 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 17.864% { max-height: 400px; margin-top: 10px; opacity: 1; } 28.453% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(8) { animation-name: kch-ai-8; }
+@keyframes kch-ai-8 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 20.911% { max-height: 400px; margin-top: 10px; opacity: 1; } 28.453% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(9) { animation-name: kch-ai-9; }
+@keyframes kch-ai-9 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 22.582% { max-height: 400px; margin-top: 10px; opacity: 1; } 28.453% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(10) { animation-name: kch-ai-10; }
+@keyframes kch-ai-10 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 25.12% { max-height: 400px; margin-top: 10px; opacity: 1; } 28.453% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(11) { animation-name: kch-ai-11; }
+@keyframes kch-ai-11 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 31.231% { max-height: 400px; margin-top: 10px; opacity: 1; } 54.929% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(12) { animation-name: kch-ai-12; }
+@keyframes kch-ai-12 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 33.421% { max-height: 400px; margin-top: 10px; opacity: 1; } 54.929% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(13) { animation-name: kch-ai-13; }
+@keyframes kch-ai-13 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 35.394% { max-height: 400px; margin-top: 10px; opacity: 1; } 54.929% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(14) { animation-name: kch-ai-14; }
+@keyframes kch-ai-14 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 38.504% { max-height: 400px; margin-top: 10px; opacity: 1; } 54.929% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(15) { animation-name: kch-ai-15; }
+@keyframes kch-ai-15 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 40.478% { max-height: 400px; margin-top: 10px; opacity: 1; } 54.929% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(16) { animation-name: kch-ai-16; }
+@keyframes kch-ai-16 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 43.207% { max-height: 400px; margin-top: 10px; opacity: 1; } 54.929% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(17) { animation-name: kch-ai-17; }
+@keyframes kch-ai-17 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 44.878% { max-height: 400px; margin-top: 10px; opacity: 1; } 54.929% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(18) { animation-name: kch-ai-18; }
+@keyframes kch-ai-18 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 47.099% { max-height: 400px; margin-top: 10px; opacity: 1; } 54.929% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(19) { animation-name: kch-ai-19; }
+@keyframes kch-ai-19 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 49.851% { max-height: 400px; margin-top: 10px; opacity: 1; } 54.929% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(20) { animation-name: kch-ai-20; }
+@keyframes kch-ai-20 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 51.597% { max-height: 400px; margin-top: 10px; opacity: 1; } 54.929% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(21) { animation-name: kch-ai-21; }
+@keyframes kch-ai-21 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 57.967% { max-height: 400px; margin-top: 10px; opacity: 1; } 75.232% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(22) { animation-name: kch-ai-22; }
+@keyframes kch-ai-22 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 60.411% { max-height: 400px; margin-top: 10px; opacity: 1; } 75.232% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(23) { animation-name: kch-ai-23; }
+@keyframes kch-ai-23 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 62.644% { max-height: 400px; margin-top: 10px; opacity: 1; } 75.232% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(24) { animation-name: kch-ai-24; }
+@keyframes kch-ai-24 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 64.643% { max-height: 400px; margin-top: 10px; opacity: 1; } 75.232% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(25) { animation-name: kch-ai-25; }
+@keyframes kch-ai-25 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 66.011% { max-height: 400px; margin-top: 10px; opacity: 1; } 75.232% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(26) { animation-name: kch-ai-26; }
+@keyframes kch-ai-26 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 68.296% { max-height: 400px; margin-top: 10px; opacity: 1; } 75.232% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(27) { animation-name: kch-ai-27; }
+@keyframes kch-ai-27 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 70.312% { max-height: 400px; margin-top: 10px; opacity: 1; } 75.232% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(28) { animation-name: kch-ai-28; }
+@keyframes kch-ai-28 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 71.899% { max-height: 400px; margin-top: 10px; opacity: 1; } 75.232% { max-height: 0; margin-top: 0; opacity: 0; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(29) { animation-name: kch-ai-29; }
+@keyframes kch-ai-29 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 77.793% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(30) { animation-name: kch-ai-30; }
+@keyframes kch-ai-30 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 79.952% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(31) { animation-name: kch-ai-31; }
+@keyframes kch-ai-31 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 82.011% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(32) { animation-name: kch-ai-32; }
+@keyframes kch-ai-32 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 84.677% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(33) { animation-name: kch-ai-33; }
+@keyframes kch-ai-33 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 86.997% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(34) { animation-name: kch-ai-34; }
+@keyframes kch-ai-34 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 88.774% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(35) { animation-name: kch-ai-35; }
+@keyframes kch-ai-35 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 91.267% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(36) { animation-name: kch-ai-36; }
+@keyframes kch-ai-36 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 93.552% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(37) { animation-name: kch-ai-37; }
+@keyframes kch-ai-37 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 95.049% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+.kch-ai .kch-feed > :nth-child(38) { animation-name: kch-ai-38; }
+@keyframes kch-ai-38 { 0% { max-height: 0; margin-top: 0; opacity: 0; } 96.668% { max-height: 400px; margin-top: 10px; opacity: 1; } 100% { max-height: 0; margin-top: 0; opacity: 0; } }
+
+
+.kch-com .kch-m, .kch-lvl::after, .kch-tree { animation-duration: 17.00s; }
+.kch-com .kch-feed { animation: kch-com-fade 17.00s linear infinite; }
+@keyframes kch-com-fade { 0% { opacity: 1; } 97.059% { opacity: 1; } 99.706% { opacity: 0; } 100% { opacity: 0; } }
+.kch-com .kch-feed > :nth-child(1) { animation-name: kch-com-1; }
+@keyframes kch-com-1 { 0% { opacity: 0; translate: 0 6px; } 4.706% { opacity: 1; translate: 0 3px; } 5.588% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 0; } }
+.kch-com .kch-feed > :nth-child(2) { animation-name: kch-com-2; }
+@keyframes kch-com-2 { 0% { opacity: 0; translate: 0 6px; } 17.647% { opacity: 1; translate: 0 3px; } 18.529% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 0; } }
+.kch-com .kch-feed > :nth-child(3) { animation-name: kch-com-3; }
+@keyframes kch-com-3 { 0% { opacity: 0; translate: 0 6px; } 29.412% { opacity: 1; translate: 0 3px; } 30.294% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 0; } }
+.kch-lvl::after { animation-name: kch-com-xp; }
+@keyframes kch-com-xp { 0% { background-size: 86% 100%; } 8.235% { background-size: 94% 100%; } 9.412% { background-size: 100% 100%; } 11.176% { background-size: 0% 100%; } 12.353% { background-size: 2% 100%; } 100% { background-size: 2% 100%; } }
+.kch-tree { animation-name: kch-com-grow; }
+@keyframes kch-com-grow { 0% { clip-path: inset(100% 0 0 0); } 30.588% { clip-path: inset(100% 0 0 0); } 42.353% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 0); } }
+.kch-tree { width: 29ch; height: 221px; }
+.kch-tree::before { content: "\A \A \A       && &&& &&& & &\A     && &  &&&& & & & &\A   &  & & &  &&&&&&  &&&  &\A  &&&&&&&& & &&&&&&&&& &&&&&&\A  &&&&&&&&&& &&  && &  & &&  &\A   &&& &&&& &  &&&    &&& & &\A    &&& & &             & &&\A     && &&&             &&&\A       &                 &&&\A \A \A \A \A  \"~~~~\"~~~~~~~~~~~~~~~~\"~~~~~"; }
+.kch-tree::after { content: "\A \A \A         &         & &&&\A       & &&    & & & & &&&&\A    && & & &&      &&   && &&\A          & &         &      &\A               &&  &  & &  &&\A      &    &      &  &   & &\A       & & &          && &  &\A       &                   &\A      & &\A \A \A \A \A "; }
+.kch-tree > i::before { content: "\A \A \A \A \A \A \A            \\        /\A             \\\\    //\A              \\\\||//\A               |||||\A               |||||\A               |||||\A               |||||\A             _/|||||\\_\A           _/ /|||||\\ \\_\A "; }
+.kch-tree > i::after { content: "  *     .        *      .   *\A      .      *  .       *\A               *\A \A \A \A \A \A \A \A \A \A \A \A \A \A "; }
+/* ===== GENERADO: fin ===== */

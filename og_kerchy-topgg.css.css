@@ -1,0 +1,450 @@
+@charset "utf-8";
+/* ==========================================================
+   KERCHY · top.gg (CSS global, se carga desde la descripción)
+   Acento: #00CC88 · Lo de la descripción vive en el Custom CSS
+   ==========================================================
+   Sin @import de Google Fonts: las fuentes ya llegan con el <link> de la
+   descripción. El @import obligaba a esperar una segunda descarga en cadena
+   antes de aplicar esta hoja (y Chromium no pinta el resto de la página
+   mientras una hoja del <body> sigue pendiente). */
+
+:root{--color-brand:#00cc88;--color-brand-100:#5cf2b8;--color-brand-80:#00cc88cc;--color-brand-60:#00cc8899;--color-brand-40:#00cc8866;--color-brand-20:#00cc8833;--color-brand-10:#00cc881a;--color-brand-5:#00cc880d;--color-background:#020b08;--kch-pixel:"Pixelify Sans",ui-monospace,monospace}
+.overflow-x-clip{overflow-x:visible!important}
+body{overflow-x:hidden!important}
+div.overflow-hidden[class~="-m-4"]{overflow:visible!important}
+::selection{background:#00cc88;color:#02140d}
+html{scrollbar-color:#00cc88 #03120c}
+
+/* ---------- cursor de píxel (flecha verde, lima sobre enlaces) ---------- */
+html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='34' viewBox='0 0 11 17' shape-rendering='crispEdges'%3E%3Cpath fill='%2302130c' d='M0 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM6 10h5v1h-5zM0 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM0 13h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM6 16h2v1h-2z'/%3E%3Cpath fill='%235cf2b8' d='M1 2h1v1h-1zM1 3h2v1h-2zM1 4h3v1h-3zM1 5h4v1h-4zM1 6h5v1h-5zM1 7h6v1h-6zM1 8h7v1h-7zM1 9h8v1h-8zM1 10h5v1h-5zM1 11h2v1h-2zM4 11h2v1h-2zM1 12h1v1h-1zM5 12h2v1h-2zM5 13h2v1h-2zM6 14h2v1h-2zM6 15h2v1h-2z'/%3E%3C/svg%3E") 0 0,auto}
+:is(a,button,summary,label,select,[role="button"],[role="tab"],.button,[class~="button!"]){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='34' viewBox='0 0 11 17' shape-rendering='crispEdges'%3E%3Cpath fill='%2302130c' d='M0 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM6 10h5v1h-5zM0 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM0 13h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM6 16h2v1h-2z'/%3E%3Cpath fill='%23b6f35c' d='M1 2h1v1h-1zM1 3h2v1h-2zM1 4h3v1h-3zM1 5h4v1h-4zM1 6h5v1h-5zM1 7h6v1h-6zM1 8h7v1h-7zM1 9h8v1h-8zM1 10h5v1h-5zM1 11h2v1h-2zM4 11h2v1h-2zM1 12h1v1h-1zM5 12h2v1h-2zM5 13h2v1h-2zM6 14h2v1h-2zM6 15h2v1h-2z'/%3E%3C/svg%3E") 0 0,pointer}
+:is(input,textarea,[contenteditable="true"]){cursor:text}
+
+/* ---------- monitor CRT: líneas finas sobre toda la página ---------- */
+html::after{content:"";position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:repeating-linear-gradient(0deg,#0000001f 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 50%,transparent 60%,#0000004d 100%)}
+
+/* ---------- encendido de monitor CRT al cargar la página (una vez) ---------- */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(#b8ffe2 0 0) center / 0% 2px no-repeat,
+    linear-gradient(#02130c 0 0) top / 100% 50% no-repeat,
+    linear-gradient(#02130c 0 0) bottom / 100% 50% no-repeat;
+  animation: kch-crt-on .9s steps(9) 1;
+}
+
+@keyframes kch-crt-on {
+  0% { opacity: 1; background-size: 0% 2px, 100% 50%, 100% 50%; }
+  35% { opacity: 1; background-size: 100% 2px, 100% 50%, 100% 50%; }
+  99% { opacity: 1; background-size: 100% 0, 100% 0, 100% 0; }
+  100% { opacity: 0; }
+}
+
+/* ---------- nombre del bot: pixel + glitch de vez en cuando ---------- */
+h1 {
+  --font-main: var(--kch-pixel);
+  --font-weight-semibold: 700;
+  --color-ui: #e6fff4;
+  letter-spacing: .03em;
+  text-shadow: 3px 3px 0 #04573a, 0 0 22px #00cc8866;
+  animation: kch-glitch 6s steps(1) infinite;
+}
+
+@keyframes kch-glitch {
+  0%, 89%, 100% { text-shadow: 3px 3px 0 #04573a, 0 0 22px #00cc8866; translate: 0 0; }
+  90% { text-shadow: -3px 0 #ff5a6a, 3px 0 #5cf2b8; translate: 2px 0; }
+  92% { text-shadow: 3px 0 #ff5a6a, -3px 0 #5cf2b8; translate: -2px 0; }
+  94% { text-shadow: 3px 3px 0 #04573a, -2px 0 #b6f35c; translate: 1px 0; }
+}
+
+/* estrellas que brillan una tras otra + números en fuente de terminal */
+.star-stack .star { color: #00cc88 !important; }
+.star-stack-item .star { animation: kch-star 3s steps(1) infinite; }
+.star-stack-item:nth-child(2) .star { animation-delay: .15s; }
+.star-stack-item:nth-child(3) .star { animation-delay: .3s; }
+.star-stack-item:nth-child(4) .star { animation-delay: .45s; }
+.star-stack-item:nth-child(5) .star { animation-delay: .6s; }
+@keyframes kch-star { 0%, 12%, 100% { transform: none; filter: none; } 4% { transform: scale(1.3) translateY(-2px); filter: drop-shadow(0 0 6px #5cf2b8); } }
+span.number-sm { font-family: "VT323", monospace !important; font-size: 19px !important; color: #9dffd6; }
+
+/* eslogan ("No thoughts, head empty") como línea de terminal */
+p.paragraph-lg:has(+ hr) {
+  font-family: "VT323", monospace !important;
+  font-size: 26px !important;
+  color: #9dffd6 !important;
+  text-shadow: 0 0 10px #00cc8866;
+}
+p.paragraph-lg:has(+ hr)::before { content: "> "; color: #00cc88; }
+p.paragraph-lg:has(+ hr)::after { content: "_"; color: #5cf2b8; animation: kch-caret-g 1.1s steps(1) infinite; }
+p.paragraph-lg:has(+ hr) + hr { background: repeating-linear-gradient(90deg, #00cc8899 0 8px, transparent 8px 14px); box-shadow: 0 1px #00cc8855; }
+@keyframes kch-caret-g { 50% { opacity: 0; } }
+
+/* ---------- pestañas (Overview, Commands…) ---------- */
+[role="tab"] { transition: translate .08s steps(2); }
+[role="tab"] :is(h2, span) { --font-main: var(--kch-pixel); letter-spacing: .03em; }
+[role="tab"]:hover { translate: 0 -2px; }
+[role="tab"][aria-selected="true"] :is(h2, span) { --color-ui: #5cf2b8; text-shadow: 0 0 10px #00cc8880, 2px 2px 0 #02130c; }
+[role="tab"] .bg-brand { height: 3px !important; background: #00cc88 !important; box-shadow: 0 0 10px #00cc88, 0 -1px #b6f35c; animation: kch-tabbar 2.4s steps(2) infinite; }
+@keyframes kch-tabbar { 50% { box-shadow: 0 0 18px #00cc88, 0 -1px #b6f35c; } }
+div:has(> [role="tablist"]) { border-bottom: 2px dashed #00cc8844 !important; }
+
+/* ---------- barra lateral: cada bloque es una ventanita retro ---------- */
+section:has(> div > div > h2[class~="heading-sm!"]) {
+  padding: 14px 16px 16px !important;
+  background: repeating-linear-gradient(0deg, #0000002e 0 1px, transparent 1px 3px), #04170fd9 !important;
+  box-shadow: 0 -3px #00cc8888, 0 3px #00cc8888, -3px 0 #00cc8888, 3px 0 #00cc8888, 6px 6px 0 #02130ccc;
+}
+h2[class~="heading-sm!"] { --font-main: var(--kch-pixel); --color-ui: #ffffff; text-shadow: 2px 2px 0 #04573a; }
+section:has(> div > div > h2[class~="heading-sm!"]) > div:first-child svg { color: #00cc88 !important; filter: drop-shadow(0 0 6px #00cc8888); }
+section .overline-lg { font-family: "VT323", monospace !important; font-size: 17px !important; letter-spacing: .08em; color: #5cf2b8aa !important; }
+section .label-md { font-family: "VT323", monospace !important; font-size: 22px !important; color: #e6fff4 !important; }
+
+/* categorías (#Fun, #Music…) como fichas de píxel */
+a[href^="/tag/"] > span {
+  border-radius: 0 !important;
+  font-family: var(--kch-pixel) !important;
+  background: #0b2a1d !important;
+  box-shadow: 0 -2px #00cc8855, 0 2px #00cc8855, -2px 0 #00cc8855, 2px 0 #00cc8855;
+  transition: translate .08s steps(2), background .08s steps(2), box-shadow .08s steps(2);
+}
+a[href^="/tag/"] > span > span { color: #b6f35c !important; }
+a[href^="/tag/"]:hover > span {
+  translate: 0 -3px;
+  background: #10402c !important;
+  box-shadow: 0 -2px #5cf2b8, 0 2px #5cf2b8, -2px 0 #5cf2b8, 2px 0 #5cf2b8, 0 5px 0 #02130c, 0 0 14px #00cc8866;
+}
+
+/* ---------- foto de perfil: aro de píxel + corazones al pasar el cursor ---------- */
+div.rounded-full.shrink-0:has(>img[alt="Kerchy"]) {
+  position: relative !important;
+  overflow: visible !important;
+  border-radius: 9999px !important;
+  box-shadow:
+    0 0 0 3px #02140d,
+    0 0 0 6px #00cc88,
+    0 0 0 9px #02140d,
+    0 0 26px 6px #00cc8866 !important;
+  animation: kch-avatar-glow 2.4s steps(2) infinite !important;
+  transition: transform .12s steps(2), box-shadow .12s steps(2) !important;
+}
+
+div.rounded-full.shrink-0:has(>img[alt="Kerchy"]) > img[alt="Kerchy"] {
+  border-radius: 9999px !important;
+}
+
+div.relative:has(>div.rounded-full.shrink-0>img[alt="Kerchy"]):hover div.rounded-full.shrink-0 {
+  transform: translateY(-3px) !important;
+  box-shadow:
+    0 0 0 3px #02140d,
+    0 0 0 6px #b6f35c,
+    0 0 0 9px #02140d,
+    0 0 36px 8px #00cc88aa !important;
+}
+
+div.relative:has(>div.rounded-full.shrink-0>img[alt="Kerchy"])::before,
+div.relative:has(>div.rounded-full.shrink-0>img[alt="Kerchy"])::after,
+div.rounded-full.shrink-0:has(>img[alt="Kerchy"])::before,
+div.rounded-full.shrink-0:has(>img[alt="Kerchy"])::after {
+  content: "\2665" !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  font-family: var(--kch-pixel) !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+  color: #5cf2b8 !important;
+  text-shadow: 2px 2px 0 #02140d !important;
+  pointer-events: none !important;
+  z-index: 20 !important;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform .4s steps(4), opacity .2s steps(2);
+}
+
+div.relative:has(>div.rounded-full.shrink-0>img[alt="Kerchy"])::after { color: #b6f35c !important; }
+div.rounded-full.shrink-0:has(>img[alt="Kerchy"])::after { content: "\2726" !important; color: #00cc88 !important; }
+
+div.relative:has(>div.rounded-full.shrink-0>img[alt="Kerchy"]):hover::before {
+  opacity: 1;
+  transform: translate(calc(-50% + 78px), calc(-50% - 62px)) scale(1.1);
+  animation: kch-bob 1.6s steps(2) .4s infinite;
+}
+
+div.relative:has(>div.rounded-full.shrink-0>img[alt="Kerchy"]):hover::after {
+  opacity: .95;
+  transform: translate(calc(-50% + 112px), calc(-50% + 6px)) scale(.85);
+  animation: kch-bob 2s steps(2) .5s infinite reverse;
+}
+
+div.relative:has(>div.rounded-full.shrink-0>img[alt="Kerchy"]):hover div.rounded-full.shrink-0::before {
+  opacity: 1;
+  transform: translate(calc(-50% + 40px), calc(-50% - 92px)) scale(.75);
+  animation: kch-bob 1.4s steps(2) .35s infinite;
+}
+
+div.relative:has(>div.rounded-full.shrink-0>img[alt="Kerchy"]):hover div.rounded-full.shrink-0::after {
+  opacity: .9;
+  transform: translate(calc(-50% + 84px), calc(-50% + 66px)) scale(.95);
+  animation: kch-bob 1.8s steps(2) .45s infinite reverse;
+}
+
+@keyframes kch-bob { 50% { translate: 4px -8px; } }
+
+@keyframes kch-avatar-glow {
+  50% {
+    box-shadow:
+      0 0 0 3px #02140d,
+      0 0 0 6px #5cf2b8,
+      0 0 0 9px #02140d,
+      0 0 34px 8px #00cc88aa;
+  }
+}
+
+/* resplandor verde arriba (transparente para que se siga viendo la imagen de fondo) */
+.pointer-events-none.absolute.inset-0.-z-10.h-screen{background:radial-gradient(60% 50% at 85% 0,#00cc8838,transparent 70%),radial-gradient(70% 60% at 10% 10%,#2dd4bf26,transparent 70%),linear-gradient(#00cc8814,transparent 70%)!important}
+
+/* motas de luz cuadradas que suben a saltos, igual que las de la descripción */
+body::before,body::after{content:"";position:fixed;left:0;top:0;width:4px;height:4px;pointer-events:none;z-index:-1;border-radius:0;background:transparent;box-shadow:42vw 20vh #00cc88,84vw 7vh #5cf2b8,69vw 13vh #00cc88,75vw 8vh #b6f35c,28vw 5vh #5cf2b8,56vw 54vh #5cf2b8,31vw 12vh #b6f35c,55vw 8vh #b6f35c,16vw 29vh #b6f35c,81vw 75vh #5cf2b8,74vw 75vh #00cc88,7vw 29vh #5cf2b8,72vw 18vh #00cc88,54vw 19vh #b6f35c,16vw 74vh #00cc88,72vw 88vh #5cf2b8,14vw 75vh #b6f35c,82vw 25vh #00cc88,42vw 120vh #00cc88,84vw 107vh #5cf2b8,69vw 113vh #00cc88,75vw 108vh #b6f35c,28vw 105vh #5cf2b8,56vw 154vh #5cf2b8,31vw 112vh #b6f35c,55vw 108vh #b6f35c,16vw 129vh #b6f35c,81vw 175vh #5cf2b8,74vw 175vh #00cc88,7vw 129vh #5cf2b8,72vw 118vh #00cc88,54vw 119vh #b6f35c,16vw 174vh #00cc88,72vw 188vh #5cf2b8,14vw 175vh #b6f35c,82vw 125vh #00cc88;animation:kch-rise 26s steps(130) infinite,kch-drift 5s steps(4) infinite alternate,kch-flick 3.2s steps(2) infinite;opacity:.85}
+body::after{width:2px;height:2px;box-shadow:13vw 71vh #00cc88,9vw 73vh #9dffd6,80vw 27vh #2dd4bf,88vw 69vh #2dd4bf,41vw 60vh #00cc88,59vw 47vh #2dd4bf,32vw 24vh #00cc88,32vw 11vh #00cc88,39vw 68vh #2dd4bf,44vw 94vh #2dd4bf,37vw 78vh #9dffd6,16vw 66vh #2dd4bf,22vw 97vh #2dd4bf,20vw 63vh #2dd4bf,6vw 86vh #9dffd6,98vw 72vh #00cc88,41vw 44vh #00cc88,45vw 77vh #2dd4bf,75vw 59vh #9dffd6,12vw 35vh #2dd4bf,13vw 171vh #00cc88,9vw 173vh #9dffd6,80vw 127vh #2dd4bf,88vw 169vh #2dd4bf,41vw 160vh #00cc88,59vw 147vh #2dd4bf,32vw 124vh #00cc88,32vw 111vh #00cc88,39vw 168vh #2dd4bf,44vw 194vh #2dd4bf,37vw 178vh #9dffd6,16vw 166vh #2dd4bf,22vw 197vh #2dd4bf,20vw 163vh #2dd4bf,6vw 186vh #9dffd6,98vw 172vh #00cc88,41vw 144vh #00cc88,45vw 177vh #2dd4bf,75vw 159vh #9dffd6,12vw 135vh #2dd4bf;animation-duration:38s,7s,4.4s;animation-delay:-13s,-3s,-1.7s;opacity:.6}
+@keyframes kch-rise{to{transform:translateY(-100vh)}}
+@keyframes kch-drift{to{translate:24px 0}}
+@keyframes kch-flick{50%{opacity:.3}}
+
+/* ---------- todos los botones del sitio, estilo píxel ---------- */
+html :is(.button,[class~="button!"]){--radius-md:0px;--font-main:var(--kch-pixel);border:0!important;border-radius:0!important;font-family:var(--kch-pixel);font-weight:700!important;letter-spacing:.03em;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"calt" 0;transition:transform .06s steps(2),box-shadow .06s steps(2),background .06s steps(2)!important}
+html :is(.button,[class~="button!"]):is(.button-primary,[class~="button-primary!"]){--color-black:#02140d;text-transform:uppercase;box-shadow:0 -3px #02130c,0 3px #02130c,-3px 0 #02130c,3px 0 #02130c,inset 3px 3px #b8ffe2,inset -3px -3px #00895b,inset 0 0 0 99px #00cc88,0 7px 0 -2px #04573a}
+html :is(.button,[class~="button!"]):is(.button-primary,[class~="button-primary!"]):hover{transform:translateY(-3px);box-shadow:0 -3px #02130c,0 3px #02130c,-3px 0 #02130c,3px 0 #02130c,inset 3px 3px #e0fff2,inset -3px -3px #00895b,inset 0 0 0 99px #5cf2b8,0 10px 0 -2px #0f9f6e,0 0 28px #00cc88b3}
+html :is(.button,[class~="button!"]):is(.button-primary,[class~="button-primary!"]):active{transform:translateY(3px);box-shadow:0 -3px #02130c,0 3px #02130c,-3px 0 #02130c,3px 0 #02130c,inset 3px 3px #00895b,inset -3px -3px #b8ffe2,inset 0 0 0 99px #00cc88,0 1px 0 -2px #04573a}
+html :is(.button,[class~="button!"]):is(.button-default,[class~="button-default!"]){--color-ui:#e6fff4;box-shadow:0 -3px #020b08,0 3px #020b08,-3px 0 #020b08,3px 0 #020b08,inset 3px 3px #1f7a55,inset -3px -3px #03140d,inset 0 0 0 99px #0b2a1d,0 7px 0 -2px #020b08}
+html :is(.button,[class~="button!"]):is(.button-default,[class~="button-default!"]):hover{transform:translateY(-3px);box-shadow:0 -3px #00cc88,0 3px #00cc88,-3px 0 #00cc88,3px 0 #00cc88,inset 3px 3px #2dd4bf,inset -3px -3px #03140d,inset 0 0 0 99px #10402c,0 10px 0 -2px #04573a,0 0 24px #00cc8899}
+html :is(.button,[class~="button!"]):is(.button-default,[class~="button-default!"]):active{transform:translateY(3px);box-shadow:0 -3px #00cc88,0 3px #00cc88,-3px 0 #00cc88,3px 0 #00cc88,inset 3px 3px #03140d,inset -3px -3px #1f7a55,inset 0 0 0 99px #0b2a1d,0 1px 0 -2px #04573a}
+html :is(.button,[class~="button!"]):is(.button-ghost,[class~="button-ghost!"]):hover{--color-ui:#5cf2b8;box-shadow:inset 0 0 0 99px #00cc881f}
+
+/* ---------- botón Invitar: teléfono retro + desplegable separado ---------- */
+.button-group:has(> a.button.button-primary[href$="/invite"]) {
+  display: inline-flex !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+a.button.button-primary[href$="/invite"],
+.button-group:has(> a.button.button-primary[href$="/invite"]) > button.button-primary {
+  position: relative !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #00cc88 !important;
+  color: #02140d !important;
+  font-family: var(--kch-pixel) !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  box-shadow:
+    0 -4px #02130c,
+    0 4px #02130c,
+    -4px 0 #02130c,
+    4px 0 #02130c,
+    inset 3px 3px #b8ffe2,
+    inset -3px -3px #00895b,
+    0 8px 0 -2px #04573a,
+    0 0 24px #00cc8880 !important;
+  animation: kch-pulse 2.4s steps(4) infinite;
+}
+
+html body a.button.button-primary[href$="/invite"]::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 26px !important;
+  height: 24px !important;
+  margin-right: 10px !important;
+  flex-shrink: 0 !important;
+  background-color: #02140d !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 12' shape-rendering='crispEdges'%3E%3Cpath d='M2 2h9v1h-9zM1 3h11v1h-11zM0 4h4v1h-4zM9 4h4v1h-4zM0 5h3v1h-3zM10 5h3v1h-3z'/%3E%3C/svg%3E") 0 0 / 26px 24px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 12' shape-rendering='crispEdges'%3E%3Cpath d='M3 6h7v1h-7zM2 7h4v1h-4zM7 7h4v1h-4zM2 8h3v1h-3zM8 8h3v1h-3zM2 9h4v1h-4zM7 9h4v1h-4zM1 10h11v1h-11zM1 11h11v1h-11z'/%3E%3C/svg%3E") 0 0 / 26px 24px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 12' shape-rendering='crispEdges'%3E%3Cpath d='M2 2h9v1h-9zM1 3h11v1h-11zM0 4h4v1h-4zM9 4h4v1h-4zM0 5h3v1h-3zM10 5h3v1h-3z'/%3E%3C/svg%3E") 0 0 / 26px 24px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 12' shape-rendering='crispEdges'%3E%3Cpath d='M3 6h7v1h-7zM2 7h4v1h-4zM7 7h4v1h-4zM2 8h3v1h-3zM8 8h3v1h-3zM2 9h4v1h-4zM7 9h4v1h-4zM1 10h11v1h-11zM1 11h11v1h-11z'/%3E%3C/svg%3E") 0 0 / 26px 24px no-repeat;
+}
+
+/* al pasar el cursor el teléfono suena: el auricular salta y tiembla, la base queda quieta */
+html body a.button.button-primary[href$="/invite"]:hover::before { animation: kch-phone-ring .9s steps(1) infinite; }
+
+a.button.button-primary[href$="/invite"]::after { content: none !important; }
+
+a.button.button-primary[href$="/invite"]:hover,
+.button-group:has(> a.button.button-primary[href$="/invite"]) > button.button-primary:hover {
+  background: #5cf2b8 !important;
+  color: #02140d !important;
+  transform: translateY(-3px) !important;
+  animation: none !important;
+  box-shadow:
+    0 -4px #02130c,
+    0 4px #02130c,
+    -4px 0 #02130c,
+    4px 0 #02130c,
+    inset 3px 3px #e0fff2,
+    inset -3px -3px #00895b,
+    0 11px 0 -2px #0f9f6e,
+    0 0 36px #00cc88cc !important;
+}
+
+a.button.button-primary[href$="/invite"]:active,
+.button-group:has(> a.button.button-primary[href$="/invite"]) > button.button-primary:active {
+  transform: translateY(5px) !important;
+  animation: none !important;
+  background: #009966 !important;
+  box-shadow:
+    0 -4px #02130c,
+    0 4px #02130c,
+    -4px 0 #02130c,
+    4px 0 #02130c,
+    inset 3px 3px #005c3d,
+    inset -3px -3px #8cf5ca,
+    0 2px 0 -2px #04573a !important;
+}
+
+@keyframes kch-pulse {
+  50% {
+    box-shadow: 0 -4px #02130c, 0 4px #02130c, -4px 0 #02130c, 4px 0 #02130c, inset 3px 3px #b8ffe2, inset -3px -3px #00895b, 0 8px 0 -2px #04573a, 0 0 38px #00cc88cc;
+  }
+}
+
+/* el teléfono suena: solo el auricular salta y tiembla, la base no se mueve */
+@keyframes kch-phone-ring {
+  0%, 100% { -webkit-mask-position: 0 0, 0 0; mask-position: 0 0, 0 0; }
+  10% { -webkit-mask-position: 0 -4px, 0 0; mask-position: 0 -4px, 0 0; }
+  20% { -webkit-mask-position: -2px -4px, 0 0; mask-position: -2px -4px, 0 0; }
+  30% { -webkit-mask-position: 2px -4px, 0 0; mask-position: 2px -4px, 0 0; }
+  40% { -webkit-mask-position: -2px -4px, 0 0; mask-position: -2px -4px, 0 0; }
+  50% { -webkit-mask-position: 2px -4px, 0 0; mask-position: 2px -4px, 0 0; }
+  60% { -webkit-mask-position: -2px -4px, 0 0; mask-position: -2px -4px, 0 0; }
+  70% { -webkit-mask-position: 2px -4px, 0 0; mask-position: 2px -4px, 0 0; }
+  80% { -webkit-mask-position: 0 -2px, 0 0; mask-position: 0 -2px, 0 0; }
+}
+
+/* ---------- botón Vote: el que más tiene que llamar la atención ----------
+   top.gg le pone la clase "button!" (con signo de exclamación), no "button" */
+html a[class~="button!"][href$="/vote"] {
+  /* top.gg fija fuente, color y fondo con !important dentro de @layer utilities;
+     eso le gana a cualquier !important de afuera, así que se cambian sus variables */
+  --color-ui: #02140d;
+  --radius-md: 0px;
+  --font-main: var(--kch-pixel);
+  --text-md: 17px;
+  --text-lg: 17px;
+  --font-weight-semibold: 700;
+  overflow: visible;
+  min-width: 170px;
+  border: 0;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background:
+    linear-gradient(105deg, transparent 30%, #ffffffb3 45%, transparent 60%) -90px 0 / 70px 100% no-repeat,
+    repeating-linear-gradient(0deg, #0000000f 0 1px, transparent 1px 3px),
+    linear-gradient(#b6f35c, #b6f35c);
+  box-shadow:
+    0 -4px #02130c, 0 4px #02130c, -4px 0 #02130c, 4px 0 #02130c,
+    inset 3px 3px #eaffc2, inset -3px -3px #6fa62e,
+    0 9px 0 -2px #3d6b1a,
+    0 0 0 7px #b6f35c33,
+    0 0 26px #b6f35c99;
+  animation: kch-vote-glow 1.6s steps(2) infinite, kch-vote-shine 3.4s steps(10) infinite;
+}
+
+html a[class~="button!"][href$="/vote"] * { color: #02140d !important; }
+html a[class~="button!"][href$="/vote"] svg { width: 18px; height: 18px; animation: kch-vote-arrow .7s steps(1) infinite; }
+
+/* globo de Kerchy pidiendo el voto */
+@media (min-width: 768px) {
+  html a[class~="button!"][href$="/vote"]::before {
+    content: "vote pls! >_<";
+    position: absolute;
+    right: 4px;
+    bottom: calc(100% + 14px);
+    padding: 3px 8px 2px;
+    white-space: nowrap;
+    font-family: "VT323", monospace;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: .02em;
+    text-transform: none;
+    color: #02140d;
+    background: #e6fff4;
+    box-shadow: 0 -2px #02130c, 0 2px #02130c, -2px 0 #02130c, 2px 0 #02130c, 4px 4px 0 #b6f35c66;
+    pointer-events: none;
+    animation: kch-vote-bubble 2.2s steps(1) infinite;
+  }
+}
+
+/* "+1" que sube de vez en cuando */
+html a[class~="button!"][href$="/vote"]::after {
+  content: "+1";
+  position: absolute;
+  right: -10px;
+  top: -12px;
+  font-family: var(--kch-pixel);
+  font-size: 15px;
+  font-weight: 700;
+  color: #b6f35c;
+  text-shadow: 2px 2px 0 #02130c;
+  pointer-events: none;
+  opacity: 0;
+  animation: kch-vote-plus 2.6s steps(6) infinite;
+}
+
+html a[class~="button!"][href$="/vote"]:hover {
+  transform: translateY(-4px);
+  animation: kch-vote-shine 1.2s steps(10) infinite;
+  box-shadow:
+    0 -4px #02130c, 0 4px #02130c, -4px 0 #02130c, 4px 0 #02130c,
+    inset 3px 3px #ffffff, inset -3px -3px #6fa62e,
+    0 12px 0 -2px #5d9a2a,
+    0 0 0 9px #b6f35c55,
+    0 0 44px #b6f35ccc;
+}
+
+html a[class~="button!"][href$="/vote"]:active {
+  transform: translateY(6px);
+  animation: none;
+  background: linear-gradient(#8fcf3c, #8fcf3c);
+  box-shadow:
+    0 -4px #02130c, 0 4px #02130c, -4px 0 #02130c, 4px 0 #02130c,
+    inset 3px 3px #5d9a2a, inset -3px -3px #eaffc2,
+    0 2px 0 -2px #3d6b1a;
+}
+
+@keyframes kch-vote-glow {
+  50% {
+    box-shadow:
+      0 -4px #02130c, 0 4px #02130c, -4px 0 #02130c, 4px 0 #02130c,
+      inset 3px 3px #eaffc2, inset -3px -3px #6fa62e,
+      0 9px 0 -2px #3d6b1a,
+      0 0 0 11px #b6f35c22,
+      0 0 46px #b6f35cdd;
+  }
+}
+
+@keyframes kch-vote-shine { 0%, 55% { background-position: -90px 0, 0 0, 0 0; } 100% { background-position: calc(100% + 90px) 0, 0 0, 0 0; } }
+@keyframes kch-vote-arrow { 50% { transform: translateY(-4px); } }
+@keyframes kch-vote-bubble { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+@keyframes kch-vote-plus {
+  0%, 45% { opacity: 0; translate: 0 6px; }
+  55% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 -16px; }
+}
+
+/* ---------- celulares: menos animación para que no pese ---------- */
+@media (max-width:767px){
+html::after{background:repeating-linear-gradient(0deg,#00000014 0 1px,transparent 1px 3px)}
+body::after{display:none}
+div.rounded-full.shrink-0:has(>img[alt="Kerchy"]),a.button.button-primary[href$="/invite"]{animation:none!important}
+}
+@media (max-width:480px){
+html :is(.button,[class~="button!"]){--text-md:14px;--text-lg:14px;--spacing-4:10px;--spacing-6:12px;font-size:14px;letter-spacing:0;min-width:0}
+html body a.button.button-primary[href$="/invite"]::before{width:20px!important;height:18px!important;margin-right:6px!important;-webkit-mask-size:20px 18px,20px 18px;mask-size:20px 18px,20px 18px}
+}
+@media (prefers-reduced-motion:reduce){html::before{display:none}h1,.star-stack-item .star,[role="tab"] .bg-brand,html a[class~="button!"][href$="/vote"],html a[class~="button!"][href$="/vote"] svg,html a[class~="button!"][href$="/vote"]::before,html a[class~="button!"][href$="/vote"]::after,body::before,body::after,a.button.button-primary[href$="/invite"],a.button.button-primary[href$="/invite"]::before,div.rounded-full.shrink-0:has(>img[alt="Kerchy"]){animation:none!important}}
